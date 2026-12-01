@@ -47,8 +47,6 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 <script>
 const apiKey = "YOUR_OPENWEATHERMAP_API_KEY";
 
-// Initialize Map
-
 const map = L.map('map').setView([8.360, 124.868], 15);
 
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -84,6 +82,10 @@ async function getWeather() {
         alert(error.message);
     }
 }
+
+map.on('click', e => {
+    getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
+});
 
 </script>
 
